@@ -1,5 +1,6 @@
 | 200 | Number of Islands | DFS + Visited Array |
 | 207 | Course Schedule | DFS + Cycle Detection |
+| 210 | Course Schedule II | DFS + Topological Sort |
 
 ## DFS + Visited Array
 - LC 200 – Number of Islands
@@ -15,25 +16,32 @@ DFS + Cycle Detection
 
 LC 207 – Course Schedule
 
-Learning
-
+**Learning**
 Represented courses using an adjacency list.
-
 Used DFS to explore prerequisite relationships.
-
 Maintained three states using a visited array:
 
 0 → Unvisited
-
 1 → Currently in DFS path
-
 2 → Completely processed
-
 If DFS encounters a node with state 1, a cycle exists.
-
 If a cycle exists, completing all courses is impossible.
-
 If no cycle exists, all courses can be completed.
+
+DFS + Topological Sort
+
+LC 207 – Course Schedule
+
+LC 210 – Course Schedule II
+
+Learning
+
+Used DFS to perform topological sorting.
+Maintained three states: 0 (Unvisited), 1 (Currently Visiting), 2 (Completed).
+Detected a cycle when DFS encountered a node with state 1.
+Added each node to the answer after all its neighbours were processed.
+Reversed the answer to obtain the valid course ordering.
+Returned an empty array if a cycle was detected.
 
 **Complexity**
 - Time: O(m × n)
@@ -41,3 +49,4 @@ If no cycle exists, all courses can be completed.
 
 | LC 200 | O(m × n) | O(m × n) |
 | LC 207 | O(V + E) | O(V + E) |
+| LC 210 | O(V + E) | O(V + E) |
