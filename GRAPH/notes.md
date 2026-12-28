@@ -1,6 +1,7 @@
 | 200 | Number of Islands | DFS + Visited Array |
 | 207 | Course Schedule | DFS + Cycle Detection |
 | 210 | Course Schedule II | DFS + Topological Sort |
+| 733 | Flood Fill | DFS + Matrix Traversal |
 
 ## DFS + Visited Array
 - LC 200 – Number of Islands
@@ -28,20 +29,30 @@ If DFS encounters a node with state 1, a cycle exists.
 If a cycle exists, completing all courses is impossible.
 If no cycle exists, all courses can be completed.
 
-DFS + Topological Sort
+## DFS + Topological Sort
+- LC 207 – Course Schedule
+- LC 210 – Course Schedule II
 
-LC 207 – Course Schedule
+**Learning**
 
-LC 210 – Course Schedule II
+- Used DFS to perform topological sorting.
+- Maintained three states: 0 (Unvisited), 1 (Currently Visiting), 2 (Completed).
+- Detected a cycle when DFS encountered a node with state 1.
+- Added each node to the answer after all its neighbours were processed.
+- Reversed the answer to obtain the valid course ordering.
+- Returned an empty array if a cycle was detected.
 
-Learning
+## DFS + Matrix Traversal
+- LC 733 – Flood Fill
 
-Used DFS to perform topological sorting.
-Maintained three states: 0 (Unvisited), 1 (Currently Visiting), 2 (Completed).
-Detected a cycle when DFS encountered a node with state 1.
-Added each node to the answer after all its neighbours were processed.
-Reversed the answer to obtain the valid course ordering.
-Returned an empty array if a cycle was detected.
+**Learning**
+
+- Used DFS to explore connected pixels with the same original color.
+- Started traversal from the given source coordinates (sr, sc).
+- Explored four directions: Up, Down, Left and Right.
+- Changed the pixel color before visiting neighbouring cells.
+- Used the updated color to prevent revisiting cells.
+- Handled the case where the original color and new color are identical.
 
 **Complexity**
 - Time: O(m × n)
@@ -50,3 +61,4 @@ Returned an empty array if a cycle was detected.
 | LC 200 | O(m × n) | O(m × n) |
 | LC 207 | O(V + E) | O(V + E) |
 | LC 210 | O(V + E) | O(V + E) |
+| LC 733 | O(m × n) | O(m × n) |

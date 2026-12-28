@@ -36,6 +36,7 @@ A collection of classic **Binary Tree** problems solved during my DSA revision.
 | 2415 | Reverse Odd Levels of Binary Tree | BFS + Level Order Traversal |
 | 4015 | Weighted Sum of a Tree | BFS + Tree Depth Calculation |
 | 538 | Convert BST to Greater Tree | DFS + Reverse Inorder Traversal |
+| 513 | Find Bottom Left Tree Value | BFS + Reverse Level Order Traversal |
 
 ---
 
@@ -303,6 +304,18 @@ Added the current node's original value to sum.
 Updated the current node's value with the running sum.
 Since BST's larger values are visited first, every node gets the sum of its value and all greater values.
 
+## BFS + Reverse Level Order Traversal
+
+* LC 513 – Find Bottom Left Tree Value
+
+**Learning**
+
+- Used BFS with a queue to traverse the binary tree.
+- Inserted the right child before the left child.
+- This processes nodes from right to left at each level.
+- Updated cur with every popped node.
+- The last processed node is the leftmost node at the deepest level.
+
 # Complexity Summary
 
 | Problem | Time Complexity | Space Complexity |
@@ -335,6 +348,7 @@ Since BST's larger values are visited first, every node gets the sum of its valu
 | LC 2415 | O(n)            | O(n)             |
 | LC 4015 | O(n)            | O(n)             |
 | LC 538  | O(n)            | O(h)             |
+| LC 513  | O(n)            | O(w)             |
 
 Where:
 - `n` = number of nodes in the main tree
