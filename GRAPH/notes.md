@@ -1,7 +1,8 @@
-| 200 | Number of Islands | DFS + Visited Array |
-| 207 | Course Schedule | DFS + Cycle Detection |
-| 210 | Course Schedule II | DFS + Topological Sort |
-| 733 | Flood Fill | DFS + Matrix Traversal |
+| 200  | Number of Islands            | DFS + Visited Array    |
+| 207  | Course Schedule              | DFS + Cycle Detection  |
+| 210  | Course Schedule II           | DFS + Topological Sort |
+| 733  | Flood Fill                   | DFS + Matrix Traversal |
+| 1971 | Find if Path Exists in Graph | DFS + Graph Traversal  |
 
 ## DFS + Visited Array
 - LC 200 – Number of Islands
@@ -54,11 +55,22 @@ If no cycle exists, all courses can be completed.
 - Used the updated color to prevent revisiting cells.
 - Handled the case where the original color and new color are identical.
 
+## DFS + Graph Traversal
+- LC 1971 – Find if Path Exists in Graph
+
+**Learning**
+- Built an adjacency list to represent the undirected graph.
+- Used DFS starting from the source node to explore reachable nodes.
+- Maintained a visited array to avoid revisiting nodes and getting stuck in cycles.
+- Checked whether the destination node is reachable from the source.
+- Returned true if a path exists; otherwise, returned false.
+
 **Complexity**
 - Time: O(m × n)
 - Space: O(m × n)
 
-| LC 200 | O(m × n) | O(m × n) |
-| LC 207 | O(V + E) | O(V + E) |
-| LC 210 | O(V + E) | O(V + E) |
-| LC 733 | O(m × n) | O(m × n) |
+| LC 200  | O(m × n) | O(m × n) |
+| LC 207  | O(V + E) | O(V + E) |
+| LC 210  | O(V + E) | O(V + E) |
+| LC 733  | O(m × n) | O(m × n) |
+| LC 1971 | O(V + E) | O(V + E) |
